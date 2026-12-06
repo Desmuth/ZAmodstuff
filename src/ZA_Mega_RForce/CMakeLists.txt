@@ -3,3 +3,4 @@ add_mod(ZA_Mega_RForce
     SOURCES
         main.cpp
 )
+add_subdirectory(ZA_Mega_RForce)
