@@ -30,3 +30,12 @@ create_mod(
         TITLE_ID "0100F43008C44000"
         GAME_TITLE "Pokemon Legends Z-A"
 )
+
+# Mega Energy R-Force mod
+create_mod(
+        ZA_Mega_RForce
+        mod_mega_rforce
+        SDK_PAST_1900
+        TITLE_ID "0100F43008C44000"
+        GAME_TITLE "Pokemon Legends Z-A"
+)
