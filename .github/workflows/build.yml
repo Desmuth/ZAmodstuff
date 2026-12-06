@@ -51,7 +51,7 @@ jobs:
 
       - name: Set up Clang
         run: |
-          wget apt.https://llvm.org/llvm.sh
+          wget https://apt.llvm.org/llvm.sh
           chmod +x llvm.sh
           sudo ./llvm.sh 21
           sudo apt install -y clang-21 llvm-21 lld-21 libclang-21-dev llvm-21-dev libc++-21-dev
