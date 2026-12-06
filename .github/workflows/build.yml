@@ -67,7 +67,8 @@ jobs:
           export SWITCHTOOLS=$(pwd)/switch-tools
           cmake -B build -DCMAKE_BUILD_TYPE="MinSizeRel" -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain.cmake \
             -DCMAKE_C_COMPILER=clang-21 -DCMAKE_CXX_COMPILER=clang++-21 -DCMAKE_ASM_COMPILER=clang-21 -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld-21" -DCMAKE_MODULE_LINKER_FLAGS="-fuse-ld=lld-21" -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld-21"
-          cmake --build build --target ZA_Mega_RForce_zip -j $(nproc)
+          cmake --build build --target all_modules_zips -j $(nproc)
+
 
 
       - name: Upload Artifacts
