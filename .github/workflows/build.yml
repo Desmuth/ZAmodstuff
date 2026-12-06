@@ -15,7 +15,8 @@ jobs:
       - name: Install packages
         run: |
           sudo apt update
-          sudo apt install -y liblz4-dev cmake ninja-build
+          sudo apt install -y build-essential liblz4-dev cmake ninja-build
+
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -54,13 +55,17 @@ jobs:
           chmod +x llvm.sh
           sudo ./llvm.sh 21
           sudo apt install -y clang-21 llvm-21 lld-21 libclang-21-dev llvm-21-dev libc++-21-dev
-
+      - name: Build Sail
+        run: |
+          python3 tools/setup_sail.py
+          
       - name: Build Project
         run: |
           export SWITCHTOOLS=$(pwd)/switch-tools
           cmake -B build -DCMAKE_BUILD_TYPE="MinSizeRel" -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain.cmake \
             -DCMAKE_C_COMPILER=clang-21 -DCMAKE_CXX_COMPILER=clang++-21 -DCMAKE_ASM_COMPILER=clang-21 -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld-21" -DCMAKE_MODULE_LINKER_FLAGS="-fuse-ld=lld-21" -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld-21"
-          cmake --build build --target all_modules_zips -j $(nproc)
+          cmake --build build --target ZA_Mega_RForce_zip -j $(nproc)
+
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
