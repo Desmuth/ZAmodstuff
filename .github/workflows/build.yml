@@ -51,10 +51,16 @@ jobs:
 
       - name: Set up Clang
         run: |
-          wget https://apt.llvm.org/llvm.sh
+          wget https://llvm.org
           chmod +x llvm.sh
           sudo ./llvm.sh 21
           sudo apt install -y clang-21 llvm-21 lld-21 libclang-21-dev llvm-21-dev libc++-21-dev
+          sudo ln -sf /usr/bin/llvm-ar-21 /usr/local/bin/llvm-ar
+          sudo ln -sf /usr/bin/llvm-ranlib-21 /usr/local/bin/llvm-ranlib
+          sudo ln -sf /usr/bin/clang-21 /usr/local/bin/clang
+          sudo ln -sf /usr/bin/clang++-21 /usr/local/bin/clang++
+          sudo ln -sf /usr/bin/lld-21 /usr/local/bin/lld
+
       - name: Build Sail
         run: |
           mkdir -p sail
