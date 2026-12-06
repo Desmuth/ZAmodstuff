@@ -61,8 +61,11 @@ jobs:
           sudo apt install -y clang-21 llvm-21 lld-21 libclang-21-dev llvm-21-dev libc++-21-dev
       - name: Build Sail
         run: |
-          python3 tools/setup_sail.py
-          
+          mkdir -p sail
+          cmake -S lib/hakkun/sail -B sail -DCMAKE_C_COMPILER=clang-21 -DCMAKE_CXX_COMPILER=clang++-21
+          cmake --build sail -j $(nproc)
+          cp sail/sail tools/sail
+
       - name: Build Project
         run: |
           export SWITCHTOOLS=$(pwd)/switch-tools
