@@ -1,14 +1,13 @@
-
 #include <hk/hook/Trampoline.h>
-#include <nn/hid/hid_Npad.h>
+#include <nn/hid.h>
 #include <cstdint>
 
 static bool IsButtonHeld(uint64_t mask) {
-    nn::hid::NpadFullKeyState pro{};
-    nn::hid::NpadHandheldState handheld{};
-    nn::hid::GetNpadState(&pro, 0);
-    nn::hid::GetNpadState(&handheld, 0x20);
-    return ((pro.mButtons.mData | handheld.mButtons.mData) & mask) != 0;
+    nn::hid::NpadFullKeyState pro[1]{};
+    nn::hid::NpadHandheldState handheld[1]{};
+    nn::hid::GetNpadStates(pro, 1, 0);
+    nn::hid::GetNpadStates(handheld, 1, 0x20);
+    return ((pro[0].mButtons.mData | handheld[0].mButtons.mData) & mask) != 0;
 }
 
 // Hook at 0x00181558 (replaces: ldr s0, [x19, #0x1a8])
