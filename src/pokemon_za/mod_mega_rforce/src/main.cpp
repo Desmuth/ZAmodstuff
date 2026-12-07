@@ -7,7 +7,9 @@ static bool IsButtonHeld(uint64_t mask) {
     nn::hid::NpadHandheldState handheld[1]{};
     nn::hid::GetNpadStates(pro, 1, 0);
     nn::hid::GetNpadStates(handheld, 1, 0x20);
-    return ((pro[0].mButtons.mData | handheld[0].mButtons.mData) & mask) != 0;
+    uint64_t proButtons = *reinterpret_cast<const uint64_t*>(&pro[0].mButtons);
+    uint64_t hhButtons = *reinterpret_cast<const uint64_t*>(&handheld[0].mButtons);
+    return ((proButtons | hhButtons) & mask) != 0;
 }
 
 // Hook at 0x00181558 (replaces: ldr s0, [x19, #0x1a8])
