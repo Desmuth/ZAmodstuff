@@ -73,7 +73,7 @@ jobs:
           export SWITCHTOOLS=$(pwd)/switch-tools
           sed -i '/mbedtls/d' CMakeLists.txt
           sed -i 's/MbedTLS::mbedtls//g' cmake/modules.cmake
-          find cmake lib/hakkun -type f -exec sed -i 's/-Werror//g' {} +
+          echo "add_compile_options(-Wno-error)" >> cmake/toolchain.cmake
           cmake -B build -DCMAKE_BUILD_TYPE="MinSizeRel" -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain.cmake \
             -DCMAKE_C_COMPILER=clang-21 -DCMAKE_CXX_COMPILER=clang++-21 -DCMAKE_ASM_COMPILER=clang-21 -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld-21" -DCMAKE_MODULE_LINKER_FLAGS="-fuse-ld=lld-21" -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld-21"
           cmake --build build --target ZA_Mega_RForce_main_nso ZA_Mega_RForce_main_npdm -j $(nproc)
