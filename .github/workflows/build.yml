@@ -73,7 +73,21 @@ jobs:
           export SWITCHTOOLS=$(pwd)/switch-tools
           sed -i '/mbedtls/d' CMakeLists.txt
           sed -i 's/MbedTLS::mbedtls//g' cmake/modules.cmake
-          find src/common/src/net -name '*.cpp' -exec truncate -s 0 {} +
+          rm -rf src/common/src/net
+          mkdir -p src/common/src/net
+          cat << 'EOF' > src/common/src/net/WebsocketClient.h
+          #pragma once
+          class WebsocketClient {
+          public:
+              WebsocketClient(const char*) {}
+              bool open() { return false; }
+              bool connect() { return false; }
+              template<typename T> void send(const T&) {}
+              void send(const char*, unsigned long) {}
+              void close() {}
+              bool isConnected() const { return false; }
+          };
+          EOF
           cat << 'EOF' > src/common/src/stubs.cpp
           #include <cstddef>
           extern "C" {
