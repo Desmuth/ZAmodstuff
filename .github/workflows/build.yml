@@ -77,11 +77,14 @@ jobs:
           mkdir -p src/common/src/net
           cat << 'EOF' > src/common/src/net/WebsocketClient.h
           #pragma once
+          #include <streambuf>
+          #include <ostream>
           class WebsocketClient {
           public:
               WebsocketClient(const char*) {}
               bool open() { return false; }
               bool connect() { return false; }
+              void receive() {}
               template<typename T> void send(const T&) {}
               void send(const char*, unsigned long) {}
               void close() {}
