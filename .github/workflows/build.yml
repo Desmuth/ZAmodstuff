@@ -14,9 +14,8 @@ jobs:
 
       - name: Install packages
         run: |
-          sudo apt update
-          sudo apt install -y build-essential liblz4-dev cmake ninja-build
-
+          sudo apt-get update
+          sudo apt-get install -y build-essential liblz4-dev cmake ninja-build lld-20 zip
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -51,27 +50,23 @@ jobs:
 
       - name: Set up Clang
         run: |
-          wget https://apt.llvm.org/llvm.sh
-          chmod +x llvm.sh
-          sudo ./llvm.sh 21
-          sudo apt install -y clang-21 llvm-21 lld-21 libclang-21-dev llvm-21-dev libc++-21-dev
-          sudo ln -sf /usr/bin/llvm-ar-21 /usr/local/bin/llvm-ar
-          sudo ln -sf /usr/bin/llvm-ranlib-21 /usr/local/bin/llvm-ranlib
-          sudo ln -sf /usr/bin/clang-21 /usr/local/bin/clang
-          sudo ln -sf /usr/bin/clang++-21 /usr/local/bin/clang++
-          sudo ln -sf /usr/bin/lld-21 /usr/local/bin/lld
+          sudo ln -sf /usr/bin/llvm-ar-20 /usr/local/bin/llvm-ar
+          sudo ln -sf /usr/bin/llvm-ranlib-20 /usr/local/bin/llvm-ranlib
+          sudo ln -sf /usr/bin/clang-20 /usr/local/bin/clang
+          sudo ln -sf /usr/bin/clang++-20 /usr/local/bin/clang++
+          sudo ln -sf /usr/bin/ld.lld-20 /usr/local/bin/lld
+          sudo ln -sf /usr/bin/ld.lld-20 /usr/local/bin/ld.lld
 
       - name: Build Sail
         run: |
           mkdir -p sail
-          cmake -S lib/hakkun/sail -B sail -DCMAKE_C_COMPILER=clang-21 -DCMAKE_CXX_COMPILER=clang++-21
+          cmake -S lib/hakkun/sail -B sail -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20
           cmake --build sail -j $(nproc)
           cp sail/sail tools/sail
 
       - name: Build Project
         run: |
           export SWITCHTOOLS=$(pwd)/switch-tools
-          sudo ln -sf /usr/bin/ld.lld-20 /usr/local/bin/ld.lld
           sed -i '/mbedtls/d' CMakeLists.txt
           sed -i 's/MbedTLS::mbedtls//g' cmake/modules.cmake
           rm -rf src/common/src/net
