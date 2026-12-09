@@ -15,7 +15,7 @@ jobs:
       - name: Install packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential liblz4-dev cmake ninja-build lld-20 zip
+          sudo apt-get install -y build-essential liblz4-dev cmake ninja-build zip
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -42,7 +42,7 @@ jobs:
 
       - name: Set up switch-tools
         run: |
-          git clone https://github.com/switchbrew/switch-tools
+          git clone https://github.com
           cd switch-tools
           ./autogen.sh
           ./configure 
@@ -50,23 +50,28 @@ jobs:
 
       - name: Set up Clang
         run: |
-          sudo ln -sf /usr/bin/llvm-ar-20 /usr/local/bin/llvm-ar
-          sudo ln -sf /usr/bin/llvm-ranlib-20 /usr/local/bin/llvm-ranlib
-          sudo ln -sf /usr/bin/clang-20 /usr/local/bin/clang
-          sudo ln -sf /usr/bin/clang++-20 /usr/local/bin/clang++
-          sudo ln -sf /usr/bin/ld.lld-20 /usr/local/bin/lld
-          sudo ln -sf /usr/bin/ld.lld-20 /usr/local/bin/ld.lld
+          wget https://llvm.org
+          chmod +x llvm.sh
+          sudo ./llvm.sh 21
+          sudo apt-get install -y clang-21 llvm-21 lld-21 libclang-21-dev llvm-21-dev libc++-21-dev
+          sudo ln -sf /usr/bin/llvm-ar-21 /usr/local/bin/llvm-ar
+          sudo ln -sf /usr/bin/llvm-ranlib-21 /usr/local/bin/llvm-ranlib
+          sudo ln -sf /usr/bin/clang-21 /usr/local/bin/clang
+          sudo ln -sf /usr/bin/clang++-21 /usr/local/bin/clang++
+          sudo ln -sf /usr/bin/ld.lld-21 /usr/local/bin/lld
+          sudo ln -sf /usr/bin/ld.lld-21 /usr/local/bin/ld.lld
 
       - name: Build Sail
         run: |
           mkdir -p sail
-          cmake -S lib/hakkun/sail -B sail -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20
+          cmake -S lib/hakkun/sail -B sail -DCMAKE_C_COMPILER=clang-21 -DCMAKE_CXX_COMPILER=clang++-21
           cmake --build sail -j $(nproc)
           cp sail/sail tools/sail
 
       - name: Build Project
         run: |
           export SWITCHTOOLS=$(pwd)/switch-tools
+          sed -i 's/-fuse-ld=lld/-fuse-ld=lld -Wl,-Bdynamic/g' cmake/toolchain.cmake
           sed -i '/mbedtls/d' CMakeLists.txt
           sed -i 's/MbedTLS::mbedtls//g' cmake/modules.cmake
           rm -rf src/common/src/net
@@ -102,7 +107,7 @@ jobs:
           sed -i 's/index < Capacity/index < (int)Capacity/g' lib/hakkun/hakkun/core/include/hk/util/PoolAllocator.h
           sed -i 's/idx < Size/idx < (int)Size/g' lib/hakkun/hakkun/core/include/hk/container/BitArray.h
           cmake -B build -DCMAKE_BUILD_TYPE="MinSizeRel" -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain.cmake \
-            -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20 -DCMAKE_ASM_COMPILER=clang-20
+            -DCMAKE_C_COMPILER=clang-21 -DCMAKE_CXX_COMPILER=clang++-21 -DCMAKE_ASM_COMPILER=clang-21
           cmake --build build --target ZA_Mega_RForce_main_nso ZA_Mega_RForce_main_npdm -j $(nproc)
           mkdir -p build/zips/ZA_Mega_RForce/exefs
           cp build/src/pokemon_za/ZA_Mega_RForce_main_out/* build/zips/ZA_Mega_RForce/exefs/
