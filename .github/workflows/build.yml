@@ -71,6 +71,7 @@ jobs:
       - name: Build Project
         run: |
           export SWITCHTOOLS=$(pwd)/switch-tools
+          sudo ln -sf /usr/bin/ld.lld-21 /usr/local/bin/ld.lld
           sed -i '/mbedtls/d' CMakeLists.txt
           sed -i 's/MbedTLS::mbedtls//g' cmake/modules.cmake
           rm -rf src/common/src/net
@@ -106,7 +107,7 @@ jobs:
           sed -i 's/index < Capacity/index < (int)Capacity/g' lib/hakkun/hakkun/core/include/hk/util/PoolAllocator.h
           sed -i 's/idx < Size/idx < (int)Size/g' lib/hakkun/hakkun/core/include/hk/container/BitArray.h
           cmake -B build -DCMAKE_BUILD_TYPE="MinSizeRel" -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain.cmake \
-            -DCMAKE_C_COMPILER=clang-21 -DCMAKE_CXX_COMPILER=clang++-21 -DCMAKE_ASM_COMPILER=clang-21 -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld-21" -DCMAKE_MODULE_LINKER_FLAGS="-fuse-ld=lld-21" -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld-21"
+            -DCMAKE_C_COMPILER=clang-21 -DCMAKE_CXX_COMPILER=clang++-21 -DCMAKE_ASM_COMPILER=clang-21 -DCMAKE_LINKER_TYPE=LLD
           cmake --build build --target ZA_Mega_RForce_main_nso ZA_Mega_RForce_main_npdm -j $(nproc)
           mkdir -p build/zips/ZA_Mega_RForce/exefs
           cp build/src/pokemon_za/ZA_Mega_RForce_main_out/* build/zips/ZA_Mega_RForce/exefs/
