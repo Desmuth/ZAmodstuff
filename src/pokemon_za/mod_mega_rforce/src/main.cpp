@@ -1,7 +1,7 @@
 #include <nn/hid.h>
 #include <cstdint>
 
-static bool gFreezeMax = false;
+static bool gFreezeMax = true;
 static bool gNpadInited = false;
 
 extern "C" void MegaGaugeUpdateImpl(uintptr_t x19, float s1) {
